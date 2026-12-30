@@ -3,6 +3,7 @@
   const $ = sel => document.querySelector(sel);
   const $$ = sel => Array.from(document.querySelectorAll(sel));
 
+  const literal = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
   const state = {
     people: ["You", "Friend 1", "Friend 2"],
     items: [], // {name, price, assignees: [index]}
@@ -77,7 +78,7 @@
     state.people.forEach((name, idx) => {
       const el = document.createElement("div");
       el.className = "pill";
-      el.innerHTML = `<span>${name}</span> <span class="remove" title="Remove">×</span>`;
+      el.innerHTML = `<span>${literal(name)}</span> <span class="remove" title="Remove">×</span>`;
       el.querySelector(".remove").addEventListener("click", () => {
         // clean up assignments in items
         state.items.forEach(it => {
@@ -112,9 +113,9 @@
       const tr = document.createElement("tr");
       const shareNames = it.assignees.map(i => state.people[i]).join(", ");
       tr.innerHTML = `
-        <td>${it.name}</td>
+        <td>${literal(it.name)}</td>
         <td>${fmt(it.price)}</td>
-        <td>${shareNames || "None set"}</td>
+        <td>${literal(shareNames || "None set")}</td>
         <td class="actions"><button class="btn btn-ghost small" data-remove="${idx}">Remove</button></td>
       `;
       itemsTableBody.appendChild(tr);
@@ -171,7 +172,7 @@
       const card = document.createElement("div");
       card.className = "total-card";
       card.innerHTML = `
-        <h3>${p.name}</h3>
+        <h3>${literal(p.name)}</h3>
         <div class="total-row"><span>Base</span><span>${fmt(p.base)}</span></div>
         <div class="total-row"><span>GST</span><span>${fmt(p.gst)}</span></div>
         <div class="total-row"><span>Service</span><span>${fmt(p.svc)}</span></div>
@@ -230,7 +231,7 @@
     const totals = computeTotals();
     const lines = [["Name","Base","GST","Service","Total"]]
       .concat(totals.map(p => [p.name, p.base.toFixed(2), p.gst.toFixed(2), p.svc.toFixed(2), p.total.toFixed(2)]));
-    const csv = lines.map(r => r.join(",")).join("\n");
+    const csv = lines.map(r => r.map(value => '"' + String(value).replaceAll('"', '""') + '"').join(",")).join("\n");
     const blob = new Blob([csv], {type:"text/csv"});
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");

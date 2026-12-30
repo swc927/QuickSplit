@@ -15,3 +15,7 @@ Open index.html in your browser.
 ## Share state
 
 The current state is encoded in the q query parameter. Use the Copy link button to share the page with the same bill and people loaded.
+
+## Tool update
+
+Display names literally and preserve commas and quotes when exporting CSV.

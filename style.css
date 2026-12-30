@@ -124,3 +124,15 @@ td.actions{text-align:right}
 
 .foot{opacity:.7; text-align:center; padding:24px 0 40px}
 .glow{text-shadow: 0 0 12px rgba(0,229,255,.6), 0 0 28px rgba(124,77,255,.45)}
+
+@media screen and (max-width: 760px) {
+  .grid, .item-form { grid-template-columns: minmax(0, 1fr); }
+  .topbar, .actions, .buttons, .row, .hero, .hero_actions, .stage-controls, .prompt-actions, .pillset { flex-wrap: wrap; }
+  .panel, .stage, .card, .controls, .field, .hero_actions, .stage-wrap, .slide-body, input, select, textarea, button {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  button { white-space: normal; overflow-wrap: anywhere; }
+  .card { overflow-x:auto; }
+}
